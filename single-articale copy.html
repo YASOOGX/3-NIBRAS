@@ -1,0 +1,528 @@
+<section
+		 class="explain liner talks py-5"
+		 data-aos="fade-up"
+		 data-aos-duration="1500"
+		 data-aos-once="true"
+		 >
+	<div class="container">
+
+		<div class="row row-cols-lg-2 row-cols-md-1 row-cols-sm-1">
+			<div class="col card">
+				<h4 class="text-primary font-normal"><?php the_sub_field('idea_music');?></h4>
+				<?php
+					$args = array(
+								'post_type' => 'distribution',
+								'posts_per_page' => -1,
+								'tax_query' => array(
+									array(
+										'taxonomy' => 'distribution-category',
+										'field'    => 'slug',
+										'terms'    => 'music',
+									),
+								),
+							);
+
+				$artists = new WP_Query($args);
+
+				if ($artists->have_posts()):
+				while($artists->have_posts()): $artists->the_post();
+
+				$songs = get_field('audios');
+				?>
+
+				<div  class="info-exp col">
+					 <div class="card row row-cols-2">
+						<div class="col">
+						  <span 							data-toggle="collapse"
+							data-target="#artist-<?php echo get_the_ID(); ?>">
+							<h6><?php the_title(); ?></h6>
+						  </span>
+						</div>
+					  </div>
+
+ 				  <div class="collapse" id="artist-<?php echo get_the_ID(); ?>">
+						<div class="music">
+						  <ul>
+
+							<?php
+							if (!empty($songs)):
+							  foreach ($songs as $key => $song):
+
+								// تحديد رابط الصوت
+								$audio_link = '';
+								if (!empty($song['link_audio'])) {
+								  $audio_link = $song['link_audio'];
+								} elseif (!empty($song['audio'])) {
+								  $audio_link = is_array($song['audio'])
+									? $song['audio']['url']
+									: $song['audio'];
+								}
+							?>
+
+							<li class="row">
+							  <div class="col-12 p-0 my-2 row row-cols-2 row-cols-sm-1">
+
+								<div class="col">
+								  <span>
+									<p><?php echo esc_html($song['title']); ?></p>
+								  </span>
+									<span>
+										<button
+												type="button"
+												class="open-text-popup"
+												data-document=" <?php echo esc_html($song['documentation']); ?>">
+
+											<i class="fa-regular fa-file-lines font-6"></i>
+										</button>
+									</span>
+								</div>
+
+								<div class="col">
+								  <span class="listen-count">
+									 <?php echo (int) ($song['lisin'] ?? 0); ?>
+								  </span>
+
+								  <span>
+									<a href="#"
+									   class="btn btn-primary btn-liner rounded-pill open-whatsapp"
+									   data-title="<?php echo esc_attr($song['title']); ?>"
+									   data-audio="<?php echo esc_url($audio_link); ?>"
+									   data-documentation="<?php echo esc_attr($song['documentation']); ?>">
+									   اطلب الان
+									</a>
+								  </span>
+								</div>
+
+							  </div>
+
+							  <?php if ($audio_link): ?>
+							  <div class="col-12">
+								<audio
+								  controls
+								  preload="none"
+								  controlsList="nodownload noplaybackrate"
+								  oncontextmenu="return false;"
+								  data-post-id="<?php echo get_the_ID(); ?>"
+								  data-index="<?php echo $key; ?>"
+								>
+								  <source src="<?php echo esc_url($audio_link); ?>" type="audio/mpeg">
+								</audio>
+
+							  </div>
+							  <?php endif; ?>
+
+							</li>
+
+							<?php
+							  endforeach;
+							endif;
+							?>
+
+						  </ul>
+						</div>
+					  </div>
+
+				</div>
+
+				<?php  
+				endwhile;
+				endif;
+				wp_reset_postdata();
+				?>
+			</div>
+			<div class="col card">
+				<h4 class="text-primary font-normal"><?php the_sub_field('idea_non_music');?></h4>
+				<div class="row row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
+					<div class="info-exp col">
+						<h5 class="font-normal"><?php the_sub_field('non_music');?></h5>
+						<?php
+					$args = array(
+								'post_type' => 'distribution',
+								'posts_per_page' => -1,
+								'tax_query' => array(
+									array(
+										'taxonomy' => 'distribution-category',
+										'field'    => 'slug',
+										'terms'    => 'rhythms',
+									),
+								),
+							);
+
+				$artists = new WP_Query($args);
+
+				if ($artists->have_posts()):
+				while($artists->have_posts()): $artists->the_post();
+
+				$songs = get_field('audios');
+				?>
+
+				<div>
+					 <div class="card">
+						<div>
+						  <span 							data-toggle="collapse"
+							data-target="#artist-<?php echo get_the_ID(); ?>">
+							<h6><?php the_title(); ?></h6>
+							<p><?php echo get_the_excerpt(); ?></p>
+						  </span>
+						</div>
+					  </div>
+
+ 				  <div class="collapse" id="artist-<?php echo get_the_ID(); ?>">
+						<div class="music">
+						  <ul>
+
+							<?php
+							if (!empty($songs)):
+							  foreach ($songs as $key => $song):
+
+								// تحديد رابط الصوت
+								$audio_link = '';
+								if (!empty($song['link_audio'])) {
+								  $audio_link = $song['link_audio'];
+								} elseif (!empty($song['audio'])) {
+								  $audio_link = is_array($song['audio'])
+									? $song['audio']['url']
+									: $song['audio'];
+								}
+							?>
+
+							<li class="row">
+							  <div class="col-12 p-0 my-2 row row-cols-2 row-cols-sm-1">
+
+								<div class="col">
+								  <span>
+									<p><?php echo esc_html($song['title']); ?></p>
+								  </span>
+									<span>
+										<button
+												type="button"
+												class="open-text-popup"
+												data-document=" <?php echo esc_html($song['documentation']); ?>">
+
+											<i class="fa-regular fa-file-lines font-6"></i>
+										</button>
+									</span>
+								</div>
+
+								<div class="col">
+								  <span class="listen-count">
+									 <?php echo (int) ($song['lisin'] ?? 0); ?>
+								  </span>
+
+								  <span>
+									<a href="#"
+									   class="btn btn-primary btn-liner rounded-pill open-whatsapp"
+									   data-title="<?php echo esc_attr($song['title']); ?>"
+									   data-audio="<?php echo esc_url($audio_link); ?>"
+									   data-documentation="<?php echo esc_attr($song['documentation']); ?>">
+									   اطلب الان
+									</a>
+								  </span>
+								</div>
+
+							  </div>
+
+							  <?php if ($audio_link): ?>
+							  <div class="col-12">
+								<audio
+								  controls
+								  preload="none"
+								  controlsList="nodownload noplaybackrate"
+								  oncontextmenu="return false;"
+								  data-post-id="<?php echo get_the_ID(); ?>"
+								  data-index="<?php echo $key; ?>"
+								>
+								  <source src="<?php echo esc_url($audio_link); ?>" type="audio/mpeg">
+								</audio>
+
+							  </div>
+							  <?php endif; ?>
+
+							</li>
+
+							<?php
+							  endforeach;
+							endif;
+							?>
+
+						  </ul>
+						</div>
+					  </div>
+
+				</div>
+
+				<?php  
+				endwhile;
+				endif;
+				wp_reset_postdata();
+				?>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
+<section
+		 class="explain liner talks py-5"
+		 data-aos="fade-up"
+		 data-aos-duration="1500"
+		 data-aos-once="true"
+		 >
+	<div class="container">
+		<div class="title">
+			<h2><?php the_sub_field('title');?></h2>
+			<p><?php the_sub_field('description');?></p>
+		</div>
+		<div class="row row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
+						<div class="col card">
+				
+
+
+				<div  class="info-exp col">
+					 <div class="card row row-cols-2">
+						<div class="col">
+						  <span 							data-toggle="collapse"
+							data-target="#artist-<?php echo get_the_ID(); ?>">
+							<h6><?php the_title(); ?></h6>
+						  </span>
+						</div>
+					  </div>
+
+ 				  <div class="collapse" id="artist-<?php echo get_the_ID(); ?>">
+						<div class="music">
+						  <ul>
+
+							<?php
+							if (!empty($songs)):
+							  foreach ($songs as $key => $song):
+
+								// تحديد رابط الصوت
+								$audio_link = '';
+								if (!empty($song['link_audio'])) {
+								  $audio_link = $song['link_audio'];
+								} elseif (!empty($song['audio'])) {
+								  $audio_link = is_array($song['audio'])
+									? $song['audio']['url']
+									: $song['audio'];
+								}
+							?>
+
+							<li class="row">
+							  <div class="col-12 p-0 my-2 row row-cols-2 row-cols-sm-1">
+
+								<div class="col">
+								  <span>
+									<p><?php echo esc_html($song['title']); ?></p>
+								  </span>
+									<span>
+										<button
+												type="button"
+												class="open-text-popup"
+												data-document=" <?php echo esc_html($song['documentation']); ?>">
+
+											<i class="fa-regular fa-file-lines font-6"></i>
+										</button>
+									</span>
+								</div>
+
+								<div class="col">
+								  <span class="listen-count">
+									 <?php echo (int) ($song['lisin'] ?? 0); ?>
+								  </span>
+
+								  <span>
+									<a href="#"
+									   class="btn btn-primary btn-liner rounded-pill open-whatsapp"
+									   data-title="<?php echo esc_attr($song['title']); ?>"
+									   data-audio="<?php echo esc_url($audio_link); ?>"
+									   data-documentation="<?php echo esc_attr($song['documentation']); ?>">
+									   اطلب الان
+									</a>
+								  </span>
+								</div>
+
+							  </div>
+
+							  <?php if ($audio_link): ?>
+							  <div class="col-12">
+								<audio
+								  controls
+								  preload="none"
+								  controlsList="nodownload noplaybackrate"
+								  oncontextmenu="return false;"
+								  data-post-id="<?php echo get_the_ID(); ?>"
+								  data-index="<?php echo $key; ?>"
+								>
+								  <source src="<?php echo esc_url($audio_link); ?>" type="audio/mpeg">
+								</audio>
+
+							  </div>
+							  <?php endif; ?>
+
+							</li>
+
+							<?php
+							  endforeach;
+							endif;
+							?>
+
+						  </ul>
+						</div>
+					  </div>
+
+				</div>
+
+
+			</div>
+			<div class="col card">
+				<h4 class="text-primary font-normal"><?php the_sub_field('idea_music');?></h4>
+								<?php
+					$args = array(
+								'post_type' => 'distribution',
+								'posts_per_page' => -1,
+								'tax_query' => array(
+									array(
+										'taxonomy' => 'distribution-category',
+										'field'    => 'slug',
+										'terms'    => 'music',
+									),
+								),
+							);
+
+				$artists = new WP_Query($args);
+
+				if ($artists->have_posts()):
+				while($artists->have_posts()): $artists->the_post();
+
+				$songs = get_field('audios');
+				?>
+				<div class="row row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
+					<div class="info-exp col">
+						<h5 class="font-normal"><?php the_sub_field('music');?></h5>
+						<ul class="">
+							<?php
+							$args = array(
+								'post_type' => 'wedding',
+								'posts_per_page' => -1,
+								'tax_query' => array(
+									array(
+										'taxonomy' => 'wedding-category',
+										'field'    => 'slug',
+										'terms'    => 'music',
+									),
+								),
+							);
+							$wp_query2 = new WP_Query( $args );
+							while ( $wp_query2->have_posts() ) : $wp_query2->the_post();
+							?>
+							<li>
+								<a href="<?php the_permalink(); ?>">
+<!-- 									<i class="fas fa-play-circle"></i> -->
+									<p><?php the_title();?></p>
+								</a>
+<!-- 																<a href="<?php the_permalink(); ?>">
+									<i class="fa-regular fa-file-lines"></i>
+								</a> -->
+<!-- 								<p><?php the_title();?></p> -->
+							</li>	
+							<?php endwhile; wp_reset_postdata(); ?> 
+						</ul>
+
+					</div>
+					<div class="image-exp col">
+						<div class="swiper mySwiper">
+							<div class="swiper-wrapper">
+								<?php
+								if ( have_rows('musics') ):
+								while ( have_rows('musics') ) : the_row();
+								?>
+								<a
+								   class="swiper-slide videoplay"
+								   href="https://elnoorphp.com/zafat/wp-content/uploads/2025/12/video-deep.mp4"
+								   title="Caption. Can be aligned to any side and contain any HTML."
+								   >
+									<img src="<?php the_sub_field('image');?>" />
+								</a>
+								<?php
+								endwhile;
+								endif;
+								?>
+
+							</div>
+						</div>
+						<div class="swiper-pagination"></div>
+					</div>
+				</div>
+								<?php  
+				endwhile;
+				endif;
+				wp_reset_postdata();
+				?>
+			</div>
+			<div class="col card">
+				<div class="row row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
+					<div class="info-exp col">
+						<h5 class="font-normal"><?php the_sub_field('non_music');?></h5>
+						<ul class="">
+							<?php
+							$args = array(
+								'post_type' => 'wedding',
+								'posts_per_page' => -1,
+								'tax_query' => array(
+									array(
+										'taxonomy' => 'wedding-category',
+										'field'    => 'slug',
+										'terms'    => 'nonmusic',
+									),
+								),
+							);
+							$wp_query2 = new WP_Query( $args );
+							while ( $wp_query2->have_posts() ) : $wp_query2->the_post();
+							?>
+							<li>
+							<a href="<?php the_permalink(); ?>">
+<!-- 									<i class="fas fa-play-circle"></i> -->
+								<p><?php the_title();?></p>
+								</a>
+	
+								
+<!-- 																							<a href="<?php the_permalink(); ?>" class="mr-0 ml-2">
+									<i class="fa-regular fa-file-lines"></i>
+								</a> -->
+							</li>	
+							<?php endwhile; wp_reset_postdata(); ?> 
+						</ul>
+					</div>
+					<div class="image-exp col">
+						<div class="swiper mySwiper">
+							<div class="swiper-wrapper">
+								<?php
+								if ( have_rows('non_musics') ):
+								while ( have_rows('non_musics') ) : the_row();
+								?>
+								<a
+								   class="swiper-slide videoplay"
+								   href="<?php the_sub_field('link_video');?>"
+								   title="Caption. Can be aligned to any side and contain any HTML."
+								   >
+									<img src="<?php the_sub_field('image');?>" />
+								</a>
+								<?php
+								endwhile;
+								endif;
+								?>
+							</div>
+						</div>
+						<div class="swiper-pagination"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
